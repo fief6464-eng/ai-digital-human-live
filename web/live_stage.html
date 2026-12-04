@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiveTalking Stage</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+    #video {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      display: block;
+    }
+    #status {
+      position: fixed;
+      left: 12px;
+      bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: system-ui, sans-serif;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.55);
+      transition: opacity 0.4s;
+    }
+    #status.connected { opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <input type="hidden" id="sessionid" value="0" />
+  <input type="checkbox" id="use-stun" style="display:none" />
+  <button id="start" style="display:none"></button>
+  <button id="stop" style="display:none"></button>
+  <audio id="audio" autoplay></audio>
+  <video id="video" autoplay muted playsinline></video>
+  <div id="status">正在连接数字人画面...</div>
+
+  <script src="client.js"></script>
+  <script>
+    const statusEl = document.getElementById('status');
+    const videoEl = document.getElementById('video');
+    const audioEl = document.getElementById('audio');
+    let started = false;
+
+    videoEl.addEventListener('playing', () => {
+      statusEl.textContent = '已连接';
+      statusEl.classList.add('connected');
+      audioEl.play().catch(() => {
+        statusEl.textContent = '画面已就绪，点击页面任意位置开启声音';
+        statusEl.classList.remove('connected');
+        document.body.addEventListener('click', () => {
+          audioEl.play();
+          statusEl.classList.add('connected');
+        }, { once: true });
+      });
+    });
+
+    function autoConnect() {
+      if (started) return;
+      started = true;
+      try {
+        start();
+      } catch (e) {
+        statusEl.textContent = '连接失败，3秒后重试...';
+        started = false;
+        setTimeout(autoConnect, 3000);
+      }
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(autoConnect, 400);
+    });
+  </script>
+</body>
+</html>

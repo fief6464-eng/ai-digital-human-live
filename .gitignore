@@ -3,19 +3,25 @@ build/
 *.egg-info/
 *.so
 *.mp4
+*.wav
 
 tmp*
 trial*/
 
-data
+.venv/
+venv/
+data/
 data_utils/face_tracking/3DMM/*
 data_utils/face_parsing/79999_iter.pth
 
 pretrained
-*.mp4
 .DS_Store
 workspace/log_ngp.txt
 .idea
 models/
 *.log
 dist
+
+# Secrets & local runtime configs (never commit!)
+llm_config.json
+.env
