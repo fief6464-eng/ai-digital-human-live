@@ -10,7 +10,11 @@ from fastapi import FastAPI, Response
 from pydantic import BaseModel
 from faster_qwen3_tts import FasterQwen3TTS
 
-MODEL_DIR = r"F:\AI\LiveHost\models\Qwen3-TTS-0.6B"
+_DEFAULT_LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "Qwen3-TTS-0.6B")
+MODEL_DIR = os.environ.get(
+    "QWEN3_TTS_MODEL",
+    _DEFAULT_LOCAL if os.path.exists(_DEFAULT_LOCAL) else r"F:\AI\LiveHost\models\Qwen3-TTS-0.6B",
+)
 DEFAULT_INSTRUCT = (
     "用温柔磁性、深情款款、略带气声的深夜电台女主播声线说话，"
     "语调舒缓动听，咬字清晰柔和，富有情感温度与吸引力。"

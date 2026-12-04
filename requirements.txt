@@ -56,3 +56,16 @@ dashscope
 # Optional: remove these lines if you don't need local ASR
 #funasr
 #modelscope
+
+# LiveTalking + Live-Streaming Suite additions
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.0
+requests>=2.31.0
+betterproto==2.0.0b6
+websocket-client==1.7.0
+PyExecJS==1.5.1
+mini_racer==0.12.4
+dlib-bin
+face-recognition-models
+face_recognition==1.3.0

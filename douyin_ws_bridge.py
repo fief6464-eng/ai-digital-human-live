@@ -13,7 +13,8 @@ import sys
 import time
 import requests
 
-FETCHER_DIR = r"E:\CodexData\Projects\LiveHost-Suite\02-LiveInteraction-Active\work\DouyinLiveWebFetcher"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FETCHER_DIR = os.path.join(BASE_DIR, "third_party", "DouyinLiveWebFetcher")
 os.chdir(FETCHER_DIR)
 sys.path.insert(0, FETCHER_DIR)
 
