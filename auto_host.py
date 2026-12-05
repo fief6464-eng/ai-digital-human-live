@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import requests
 
 LIVETALKING_URL = "http://127.0.0.1:8010"
-DANMAKU_PORT = 8795
+DANMAKU_PORT = int(os.environ.get("DANMAKU_PORT", "18795"))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SCRIPT_FILE = os.path.join(BASE_DIR, "scripts.txt")
 LLM_CONFIG_FILE = os.path.join(BASE_DIR, "llm_config.json")

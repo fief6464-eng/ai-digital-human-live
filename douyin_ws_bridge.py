@@ -27,7 +27,7 @@ from protobuf.douyin import (  # noqa: E402
     SocialMessage,
 )
 
-API_URL = "http://127.0.0.1:8795/api/danmaku"
+API_URL = f"http://127.0.0.1:{os.environ.get('DANMAKU_PORT', '18795')}/api/danmaku"
 ROOM_STORE = os.path.join(
     os.environ.get("APPDATA", ""), "webcast_mate", "WBStore", "roomStore.json"
 )

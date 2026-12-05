@@ -19,7 +19,7 @@ if not os.path.exists(BSK_EXE):
     BSK_EXE = "bsk"
 
 CONSOLE_URL = "https://channels.weixin.qq.com/platform/live/liveBuild"
-API_URL = "http://127.0.0.1:8795/api/danmaku"
+API_URL = f"http://127.0.0.1:{os.environ.get('DANMAKU_PORT', '18795')}/api/danmaku"
 FIELDS_JSON = json.dumps([
     {"key": "nick", "selector": ".message-username-desc", "read": "text"},
     {"key": "content", "selector": ".message-content", "read": "text"},
